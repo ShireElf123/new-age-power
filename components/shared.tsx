@@ -553,5 +553,3 @@ export function Footer() {
 
 // ─── MagneticGlow — kept for backwards compat, now lightweight ────────────────
 export function MagneticGlow() { return null }
-EOF
-echo "shared.tsx done"
