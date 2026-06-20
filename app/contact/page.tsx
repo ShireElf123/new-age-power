@@ -64,7 +64,7 @@ function ContactForm() {
         </div>
         <div>
           <label style={labelStyle}>Phone</label>
-          <input value={form.phone} onChange={set("phone")} placeholder="+27 11 000 0000" style={inputStyle}
+          <input value={form.phone} onChange={set("phone")} placeholder="069 689 9632" style={inputStyle}
             onFocus={(e) => { e.currentTarget.style.borderColor = T.amber }}
             onBlur={(e) => { e.currentTarget.style.borderColor = T.borderSub }}
           />
@@ -153,7 +153,7 @@ export default function ContactPage() {
             </div>
 
             {/* WhatsApp */}
-            <a href={`https://wa.me/${COMPANY.phone.replace(/\s/g,"")}`} data-hover style={{
+            <a href={`https://wa.me/27${COMPANY.phone.replace(/\s/g,"").replace(/^0/,"")}`} data-hover style={{
               display: "flex", alignItems: "center", gap: "12px",
               padding: "16px 20px",
               background: "rgba(37,211,102,0.08)",
