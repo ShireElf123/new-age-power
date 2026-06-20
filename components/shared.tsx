@@ -524,15 +524,22 @@ export function Footer() {
         <div>
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "9px", letterSpacing: "3px", color: T.amber, textTransform: "uppercase" as const, marginBottom: "18px" }}>Contact</div>
           {[
-            { label: "Email",     val: COMPANY.email },
-            { label: "Phone",     val: COMPANY.phone },
-            { label: "Location",  val: COMPANY.location },
-            { label: "Founder",   val: COMPANY.founder },
-            { label: "Backed by", val: COMPANY.underwrittenBy },
-          ].map(({ label, val }) => (
+            { label: "Email",     val: COMPANY.email,    href: `mailto:${COMPANY.email}` },
+            { label: "Phone",     val: COMPANY.phone,    href: `tel:${COMPANY.phone}` },
+            { label: "Location",  val: COMPANY.location,  href: null },
+            { label: "Founder",   val: COMPANY.founder,   href: null },
+            { label: "Backed by", val: COMPANY.underwrittenBy, href: null },
+          ].map(({ label, val, href }) => (
             <div key={label} style={{ marginBottom: "12px" }}>
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "9px", letterSpacing: "2px", color: T.steel, textTransform: "uppercase" as const }}>{label}</div>
-              <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 300, fontSize: "13px", color: T.dimLow, marginTop: "2px" }}>{val}</div>
+              {href ? (
+                <a href={href} data-hover style={{ fontFamily: "'Inter', sans-serif", fontWeight: 300, fontSize: "13px", color: T.dimLow, marginTop: "2px", textDecoration: "none", display: "block", transition: "color 0.2s" }}
+                  onMouseEnter={(e) => { e.currentTarget.style.color = T.amber }}
+                  onMouseLeave={(e) => { e.currentTarget.style.color = T.dimLow }}
+                >{val}</a>
+              ) : (
+                <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 300, fontSize: "13px", color: T.dimLow, marginTop: "2px" }}>{val}</div>
+              )}
             </div>
           ))}
         </div>
